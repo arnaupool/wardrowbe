@@ -14,8 +14,10 @@
     "legendOnDemand": "Bajo demanda",
     "legendScheduled": "Programado",
     "monthlyCount": "{count, plural, one {# conjunto} other {# conjuntos}} este mes",
+    "nextMonth": "Mes siguiente",
     "noOutfitsOnDay": "No hay conjuntos este día",
     "outfitCount": "{count, plural, one {# conjunto} other {# conjuntos}}",
+    "previousMonth": "Mes anterior",
     "weekDays": {
       "fri": "vi",
       "mon": "lu",
@@ -38,6 +40,7 @@
     "pairing": "Combinación",
     "replacement": "Sustituto",
     "studio": "Estudio",
+    "wearSummary": "{count, plural, =0 {Sin estrenar} one {Puesto una vez, la última el {date}} other {Puesto # veces, la última el {date}}}",
     "woreInsteadFallback": "{occasion} (me lo puse en su lugar)",
     "worn": "Usado"
   },
@@ -66,7 +69,10 @@
     "undated": "Sin fecha",
     "wearToday": "Ponérmelo hoy",
     "wearTodayError": "No se ha podido registrar el uso de hoy",
-    "wornCount": "{count, plural, one {Usado # vez} other {Usado # veces}}"
+    "wornCount": "{count, plural, one {Usado # vez} other {Usado # veces}}",
+    "wornOnAnotherDay": "Me lo puse otro día",
+    "logWear": "Apuntar uso",
+    "wearLogged": "Uso apuntado"
   },
   "details": {
     "addedItems": "{count, plural, one {# prenda añadida} other {# prendas añadidas}} por la IA",
@@ -81,6 +87,7 @@
     "required": "obligatorio",
     "occasion": "Ocasión",
     "pickOccasion": "Elige una ocasión antes de guardar.",
+    "season": "Temporada",
     "skippedItem": "Se ha omitido {name}: ese hueco ya lo ocupa {other}",
     "warnings": {
       "multipleBottoms": "Hay varias partes de abajo seleccionadas.",
@@ -93,6 +100,7 @@
     "ai": "Todavía no hay sugerencias de la IA.",
     "all": "Todavía no hay conjuntos. ¡Crea tu primer look!",
     "myLooks": "Todavía no hay plantillas en el lookbook.",
+    "notWorn": "No hay looks del lookbook sin estrenar.",
     "pairings": "Todavía no hay combinaciones.",
     "replacements": "Todavía no hay conjuntos sustitutos.",
     "worn": "Todavía no hay conjuntos usados."
@@ -100,9 +108,12 @@
   "filters": {
     "ai": "IA",
     "all": "Todos",
+    "anySeason": "Cualquier temporada",
     "lookbook": "Lookbook",
+    "notWorn": "Sin estrenar",
     "pairings": "Combinaciones",
     "replacements": "Sustitutos",
+    "season": "Temporada",
     "worn": "Usados"
   },
   "itemPicker": {
@@ -165,6 +176,12 @@
   },
   "newOutfit": "Nuevo conjunto",
   "search": "Buscar en el lookbook…",
+  "sort": {
+    "label": "Ordenar lookbook",
+    "leastWorn": "Menos usados",
+    "newest": "Más recientes primero",
+    "wornLongestAgo": "Puestos hace más tiempo"
+  },
   "subtitle": "Tus looks, los conjuntos que te has puesto y las sugerencias de la IA",
   "title": "Conjuntos",
   "totalCount": "{count} en total",
