@@ -20,6 +20,7 @@ LANGUAGE_NAMES = {
     "fr": "French",
     "de": "German",
     "it": "Italian",
+    "es": "Spanish from Spain, using informal tú",
 }
 
 
