@@ -103,6 +103,16 @@ class Settings(BaseSettings):
     ai_max_retries: int = Field(default=3)
     ai_max_tokens: int = Field(default=8000)
     ai_reasoning_effort: str | None = Field(default="none")
+    # Sampling temperature for text generation. "none" leaves it out of the request,
+    # for models that reject anything but their default (recent Claude models).
+    ai_text_temperature: float | None = Field(default=0.4)
+
+    @field_validator("ai_text_temperature", mode="before")
+    @classmethod
+    def normalize_text_temperature(cls, v: object) -> object:
+        if isinstance(v, str) and v.strip().lower() in ("none", "off", "false", "disabled"):
+            return None
+        return v
 
     @field_validator("ai_reasoning_effort", mode="before")
     @classmethod

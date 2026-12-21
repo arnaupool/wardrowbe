@@ -814,6 +814,45 @@ class TestReasoningEffort:
         assert body.get("reasoning_effort") == "none"
 
     @pytest.mark.asyncio
+    async def test_generate_text_sends_default_temperature(self):
+        service = AIService()
+
+        with patch("httpx.AsyncClient.post", return_value=self._success_response()) as mock_post:
+            await service.generate_text("suggest an outfit")
+
+        assert mock_post.call_args.kwargs["json"]["temperature"] == 0.4
+
+    @pytest.mark.asyncio
+    async def test_generate_text_sends_configured_temperature(self, monkeypatch):
+        service = AIService()
+        monkeypatch.setattr(service.settings, "ai_text_temperature", 1.0)
+
+        with patch("httpx.AsyncClient.post", return_value=self._success_response()) as mock_post:
+            await service.generate_text("suggest an outfit")
+
+        assert mock_post.call_args.kwargs["json"]["temperature"] == 1.0
+
+    @pytest.mark.asyncio
+    async def test_generate_text_omits_temperature_when_disabled(self, monkeypatch):
+        # Models such as recent Claude ones reject any temperature below 1.
+        service = AIService()
+        monkeypatch.setattr(service.settings, "ai_text_temperature", None)
+
+        with patch("httpx.AsyncClient.post", return_value=self._success_response()) as mock_post:
+            await service.generate_text("suggest an outfit")
+
+        assert "temperature" not in mock_post.call_args.kwargs["json"]
+
+    @pytest.mark.parametrize(
+        ("raw", "expected"),
+        [("none", None), ("OFF", None), ("false", None), ("0.7", 0.7), ("1", 1.0)],
+    )
+    def test_text_temperature_setting_parses(self, raw, expected):
+        from app.config import Settings
+
+        assert Settings(ai_text_temperature=raw).ai_text_temperature == expected
+
+    @pytest.mark.asyncio
     async def test_generate_text_retries_without_reasoning_effort_after_rejection(self):
         service = AIService()
         responses = [self._reasoning_effort_rejected_response(), self._success_response()]
